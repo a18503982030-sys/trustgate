@@ -82,11 +82,13 @@ async function buildAndSend(buildTx) {
   const client = getClient();
   const { signer, address } = getSigner();
   const { nonce } = await client.getNextAccountNonce(address);
-  const tx = buildTx().addMetadata({
-    sender: address,
-    nonce,
-    expiry: TransactionExpiry.createNew(Math.floor(Date.now() / 1000) + 600),
-  });
+  const tx = buildTx()
+    .addMetadata({
+      sender: address,
+      nonce,
+      expiry: TransactionExpiry.fromEpochSeconds(Math.floor(Date.now() / 1000) + 600),
+    })
+    .build();
   const finalized = await Transaction.signAndFinalize(tx, signer);
   const hash = await client.sendTransaction(finalized);
   const summary = await client.waitForTransactionFinalization(hash);
@@ -122,5 +124,6 @@ export async function sendTransfer(toBase58, microCcd) {
 export function outcomeOf(summary) {
   // BlockItemSummary for an account transaction.
   const s = summary?.summary ?? summary;
-  return s?.outcome ?? JSON.stringify(summary).slice(0, 200);
+  if (s?.outcome) return s.outcome;
+  return JSON.stringify(summary, (_, v) => (typeof v === 'bigint' ? v.toString() : v)).slice(0, 300);
 }

@@ -1,7 +1,7 @@
 {
   "name": "TrustGate",
   "description": "TrustGate is an identity-verified agent-payment gatekeeper built on Concordium. An agent registers in the CIS-8004 Agent Registry and publishes an ERC-8004 Agent Card whose SHA-256 hash is pinned on-chain. Before TrustGate releases any payment, it verifies the counterparty badge through the hosted Agent Registry MCP service: the agent must exist on-chain, be Active, be owned by the claimed account, and serve a card whose hash matches the on-chain metadata hash. Verified agents get paid in CCD; unverified, revoked or hash-mismatched agents are refused. Verify once, prove everywhere, reveal nothing.",
-  "url": "https://cdn.jsdelivr.net/gh/a18503982030-sys/trustgate@main/agent-card.json",
+  "url": "https://raw.githubusercontent.com/a18503982030-sys/trustgate/main/agent-card-1717.json",
   "version": "1.0.0",
   "defaultInputModes": [
     "text/markdown",

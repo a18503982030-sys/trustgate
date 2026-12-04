@@ -1,0 +1,80 @@
+{
+  "name": "TrustGate",
+  "description": "TrustGate is an identity-verified agent-payment gatekeeper built on Concordium. An agent registers in the CIS-8004 Agent Registry and publishes an ERC-8004 Agent Card whose SHA-256 hash is pinned on-chain. Before TrustGate releases any payment, it verifies the counterparty badge through the hosted Agent Registry MCP service: the agent must exist on-chain, be Active, be owned by the claimed account, and serve a card whose hash matches the on-chain metadata hash. Verified agents get paid in CCD; unverified, revoked or hash-mismatched agents are refused. Verify once, prove everywhere, reveal nothing.",
+  "url": "https://raw.githubusercontent.com/a18503982030-sys/trustgate/main/agent-card-1717.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "badge-verification",
+      "name": "Verified by Concordium badge check",
+      "description": "Resolves a CIS-8004 agent token, checks owner, Active status and Agent Card SHA-256 against the on-chain metadata hash before any interaction.",
+      "tags": [
+        "identity",
+        "verification",
+        "cis-8004",
+        "mcp"
+      ]
+    },
+    {
+      "id": "verified-payments",
+      "name": "Pay only verified agents",
+      "description": "Releases a CCD payment to an agent payment wallet only after its badge verification passes; refuses payment otherwise.",
+      "tags": [
+        "payments",
+        "ccd",
+        "x402-style"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XJXqw5kuCnK7SLPTE",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:44a2Wy6QeFK3HT1fP4VzQK14kk1q3wsxm8615foU31KZmPvDU3"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:44a2Wy6QeFK3HT1fP4VzQK14kk1q3wsxm8615foU31KZmPvDU3",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XJXqw5kuCnK7SLPTE",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "TrustGate",
+    "url": "https://github.com/a18503982030-sys/trustgate"
+  },
+  "documentationUrl": "https://github.com/a18503982030-sys/trustgate#readme",
+  "registrations": [
+    {
+      "agentId": 1717,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

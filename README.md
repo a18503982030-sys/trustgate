@@ -77,8 +77,12 @@ Signing: scripts read a seed phrase from `TRUSTGATE_SEED_FILE`
 ## Live on testnet
 
 - Agent account: `44a2Wy6QeFK3HT1fP4VzQK14kk1q3wsxm8615foU31KZmPvDU3`
+  ([CCDExplorer](https://ccdexplorer.io/testnet/account/44a2Wy6QeFK3HT1fP4VzQK14kk1q3wsxm8615foU31KZmPvDU3))
 - Registry: CIS-8004 `<12802,0>` on Concordium testnet
-- Agent Card: [`agent-card.json`](./agent-card.json)
+- Registered agent: **CIS-8004 token 1717**, badge `JyP9XJXqw5kuCnK7SLPTE`,
+  status Active, `check_badge` = valid (14/14 sub-checks)
+- Agent Card: [`agent-card-1717.json`](./agent-card-1717.json)
+  (SHA-256 `40b1c746…181` pinned on-chain; `agent-card.json` is a copy)
 - Recorded end-to-end run (tx hashes + explorer links): [`DEMO-RESULTS.md`](./DEMO-RESULTS.md)
 
 ## Path to production (mainnet)

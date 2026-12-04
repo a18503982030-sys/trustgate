@@ -28,8 +28,8 @@ export const NETWORK = 'testnet';
 export const REGISTRY_INDEX = 12802n;
 export const REGISTRY_SUBINDEX = 0n;
 export const MCP_URL = 'https://agent-registry-mcp.concordium.com/mcp';
-export const EXPLORER_TX = 'https://testnet.ccdexplorer.io/txn/';
-export const EXPLORER_ACCT = 'https://testnet.ccdexplorer.io/account/';
+export const EXPLORER_TX = 'https://ccdexplorer.io/testnet/transaction/';
+export const EXPLORER_ACCT = 'https://ccdexplorer.io/testnet/account/';
 
 export function getClient() {
   return new ConcordiumGRPCNodeClient(

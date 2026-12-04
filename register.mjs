@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { ACCOUNT, mcpCall, sendRegistryCall, outcomeOf, EXPLORER_TX } from './lib.mjs';
 
-const AGENT_URI = 'https://raw.githubusercontent.com/a18503982030-sys/trustgate/main/agent-card.json';
+const AGENT_URI = 'https://raw.githubusercontent.com/a18503982030-sys/trustgate/main/agent-card-1717.json';
 
 const cardBytes = fs.readFileSync(new URL('./agent-card.json', import.meta.url));
 const metadataHash = crypto.createHash('sha256').update(cardBytes).digest('hex');
